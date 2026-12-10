@@ -368,6 +368,83 @@ export const portfolioCases = [
     statLabel: "Operational Reporting Accuracy",
     desc: "Consolidated 4 hospital locations, billing ERPs, and patient logs into an automated real-time executive Power BI dashboard.",
     quote: "We eliminated 20+ hours of manual spreadsheet compiling every Monday morning."
+  },
+  {
+    id: "walnut-spa-bidar",
+    client: "Walnut Spa Bidar",
+    category: "Web Delivery • Wellness & Spa",
+    lead: "Client Web Delivery",
+    statNumber: "LIVE",
+    statLabel: "Hospitality & Wellness Web Presence",
+    desc: "Delivered a responsive hospitality & wellness web presence for Walnut Spa in Bidar, showcasing Thai therapies, herbal treatments, hydrotherapy, and direct appointment discovery.",
+    domain: "walnutspabidar.in",
+    url: "https://www.walnutspabidar.in/"
+  },
+  {
+    id: "white-stone-spa",
+    client: "White Stone Spa",
+    category: "Web Delivery • Wellness & Spa",
+    lead: "Client Web Delivery",
+    statNumber: "LIVE",
+    statLabel: "Editorial Wellness Platform",
+    desc: "Crafted an editorial wellness website for White Stone Spa highlighting aromatherapy, couple spa experiences, hydro-thermal sessions, and branch service details.",
+    domain: "whitestonespa.com",
+    url: "https://www.whitestonespa.com/"
+  },
+  {
+    id: "weddings-by-harsha",
+    client: "Weddings by Harsha",
+    category: "Web Delivery • Events & Decor",
+    lead: "Client Web Delivery",
+    statNumber: "LIVE",
+    statLabel: "Visual Portfolio & Inquiry Platform",
+    desc: "Built a visual portfolio and inquiry platform for a Bengaluru & Mysuru full-service wedding planning, event management, and custom decor studio.",
+    domain: "weddingsbyharsha.com",
+    url: "https://www.weddingsbyharsha.com/"
+  },
+  {
+    id: "gunjigavi-hospital",
+    client: "Gunjigavi Multispeciality Hospital",
+    category: "Web Delivery • Healthcare",
+    lead: "Client Web Delivery",
+    statNumber: "LIVE",
+    statLabel: "Multi-Speciality Healthcare Web Platform",
+    desc: "Designed and delivered the official healthcare web platform for Gunjigavi Hospital, organizing multi-speciality departments, 24x7 emergency care, and patient access.",
+    domain: "gunjigavihospital.com",
+    url: "https://www.gunjigavihospital.com/"
+  },
+  {
+    id: "sampoorna-diagnostic",
+    client: "Sampoorna Diagnostic",
+    category: "Web Delivery • Diagnostics & Labs",
+    lead: "Client Web Delivery",
+    statNumber: "LIVE",
+    statLabel: "Medical Diagnostics & Lab Portal",
+    desc: "Delivered a clean medical diagnostics website featuring lab testing services, imaging capabilities, and patient-first navigation for diagnostic center inquiries.",
+    domain: "sampoornadiagnostic.com",
+    url: "https://www.sampoornadiagnostic.com/"
+  },
+  {
+    id: "shivanandi-vista",
+    client: "Shivanandi Vista",
+    category: "Web Delivery • Hospitality & Resort",
+    lead: "Client Web Delivery",
+    statNumber: "LIVE",
+    statLabel: "Hospitality & Guest Booking Site",
+    desc: "Developed the digital presence for Shivanandi Vista, a hospitality property near Bengaluru International Airport showcasing stays, amenities, and guest bookings.",
+    domain: "shivanandivista.com",
+    url: "https://www.shivanandivista.com/"
+  },
+  {
+    id: "new-anand-driving-school",
+    client: "New Anand Driving School",
+    category: "Web Delivery • Training & Mobility",
+    lead: "Client Web Delivery",
+    statNumber: "LIVE",
+    statLabel: "Training & Enrollment Web Platform",
+    desc: "Built the official website for New Anand Motor Driving School (est. 1985), presenting structured driving courses, private practice tracks, and student enrollment info.",
+    domain: "newananddrivingschool.com",
+    url: "https://www.newananddrivingschool.com/#home"
   }
 ];
 

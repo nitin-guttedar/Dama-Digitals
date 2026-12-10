@@ -11,6 +11,7 @@ export const PortfolioSection = () => {
     : portfolioCases.filter((c) => {
         if (filter === 'analytics') return c.category.includes('Analytics') || c.category.includes('BI');
         if (filter === 'marketing') return c.category.includes('Marketing') || c.category.includes('Video') || c.category.includes('Influencer');
+        if (filter === 'web') return c.category.includes('Web Delivery');
         return true;
       });
 
@@ -26,13 +27,14 @@ export const PortfolioSection = () => {
             Client Deployments &amp; <span className="accent-text">Measurable Results</span>
           </h2>
           <p>
-            Real outcomes delivered for institutional brands across banking, health systems, e-commerce, and digital ventures.
+            Real outcomes delivered for institutional brands across banking, health systems, hospitality, wellness, e-commerce, and digital ventures.
           </p>
 
           {/* Filter Pills with Token States */}
-          <div style={{ display: 'flex', gap: 10, marginTop: 'var(--space-3)' }} role="tablist" aria-label="Filter Case Studies">
+          <div style={{ display: 'flex', gap: 10, marginTop: 'var(--space-3)', flexWrap: 'wrap' }} role="tablist" aria-label="Filter Case Studies">
             {[
               { id: 'all', label: 'All Projects' },
+              { id: 'web', label: 'Web Delivery' },
               { id: 'analytics', label: 'Analytics & BI' },
               { id: 'marketing', label: 'Performance & Video' }
             ].map((tab) => (
@@ -91,13 +93,51 @@ export const PortfolioSection = () => {
                   {item.desc}
                 </p>
 
-                {/* Quote */}
-                <div className="quote-box">
-                  <Quote size={14} style={{ color: 'var(--color-text-secondary)', opacity: 0.8, marginBottom: 4 }} aria-hidden="true" />
-                  <p style={{ fontSize: 'var(--font-size-xs)', margin: 0 }}>
-                    &ldquo;{item.quote}&rdquo;
-                  </p>
-                </div>
+                {/* Quote (when available) */}
+                {item.quote && (
+                  <div className="quote-box">
+                    <Quote size={14} style={{ color: 'var(--color-text-secondary)', opacity: 0.8, marginBottom: 4 }} aria-hidden="true" />
+                    <p style={{ fontSize: 'var(--font-size-xs)', margin: 0 }}>
+                      &ldquo;{item.quote}&rdquo;
+                    </p>
+                  </div>
+                )}
+
+                {/* Live Site Link (for Web Delivery works) */}
+                {item.url && (
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 12,
+                      marginTop: 'var(--space-3)',
+                      paddingTop: 'var(--space-2)',
+                      borderTop: '1px solid var(--border-subtle)'
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontSize: 'var(--font-size-xs)',
+                        fontFamily: 'var(--font-family-mono)',
+                        color: 'var(--color-text-muted)'
+                      }}
+                    >
+                      {item.domain}
+                    </span>
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-secondary"
+                      style={{ padding: '6px 14px', fontSize: 'var(--font-size-xs)' }}
+                      aria-label={`Visit ${item.client} live website`}
+                    >
+                      <span>Live Site</span>
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
               </div>
             </TiltCard3D>
           ))}
