@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import {
-  Database,
-  BarChart2,
-  PieChart,
   Megaphone,
+  TrendingUp,
   Globe,
+  ShoppingBag,
+  Smartphone,
+  Share2,
   Video,
   Users,
   Compass,
+  Network,
   ArrowRight,
   CheckCircle2,
   Sparkles,
@@ -15,29 +17,58 @@ import {
 } from 'lucide-react';
 import { servicesData } from '../data/siteContent';
 
-export const ServicesSection = () => {
-  const [activeServiceId, setActiveServiceId] = useState('data-analytics');
+const SERVICE_ORDER = [
+  'digital-marketing',
+  'performance-marketing',
+  'software-solutions',
+  'website-development',
+  'ecommerce-development',
+  'app-development',
+  'social-media-marketing',
+  'youtube-marketing',
+  'media-planning',
+  'influencer-marketing',
+  'affiliate-campaigns'
+];
 
-  const activeService = servicesData.find((s) => s.id === activeServiceId) || servicesData[0];
+export const ServicesSection = ({ activeServiceId: controlledServiceId, onSelectService }) => {
+  const visibleServices = SERVICE_ORDER
+    .map((id) => servicesData.find((s) => s.id === id))
+    .filter(Boolean);
+
+  const [internalServiceId, setInternalServiceId] = useState('digital-marketing');
+  const activeServiceId = controlledServiceId || internalServiceId;
+  const setActiveServiceId = (id) => {
+    setInternalServiceId(id);
+    if (onSelectService) onSelectService(id);
+  };
+
+  const activeService = visibleServices.find((s) => s.id === activeServiceId) || visibleServices[0];
 
   const getServiceIcon = (id) => {
     switch (id) {
-      case 'data-analytics':
-        return <Database size={15} aria-hidden="true" />;
-      case 'power-bi':
-        return <BarChart2 size={15} aria-hidden="true" />;
-      case 'tableau':
-        return <PieChart size={15} aria-hidden="true" />;
       case 'digital-marketing':
         return <Megaphone size={15} aria-hidden="true" />;
-      case 'web-development':
+      case 'performance-marketing':
+        return <TrendingUp size={15} aria-hidden="true" />;
+      case 'software-solutions':
+        return <Layers size={15} aria-hidden="true" />;
+      case 'website-development':
         return <Globe size={15} aria-hidden="true" />;
-      case 'youtube-social':
+      case 'ecommerce-development':
+        return <ShoppingBag size={15} aria-hidden="true" />;
+      case 'app-development':
+        return <Smartphone size={15} aria-hidden="true" />;
+      case 'social-media-marketing':
+        return <Share2 size={15} aria-hidden="true" />;
+      case 'youtube-marketing':
         return <Video size={15} aria-hidden="true" />;
-      case 'influencer-marketing':
-        return <Users size={15} aria-hidden="true" />;
       case 'media-planning':
         return <Compass size={15} aria-hidden="true" />;
+      case 'influencer-marketing':
+        return <Users size={15} aria-hidden="true" />;
+      case 'affiliate-campaigns':
+        return <Network size={15} aria-hidden="true" />;
       default:
         return <Layers size={15} aria-hidden="true" />;
     }
@@ -55,7 +86,7 @@ export const ServicesSection = () => {
             Specialized <span className="accent-text">Capabilities &amp; Services</span>
           </h2>
           <p>
-            From predictive analytics &amp; enterprise business intelligence to viral video marketing and affiliate
+            From full-funnel digital marketing &amp; custom web platforms to viral video campaigns and affiliate
             ecosystems, we deliver 360° growth. Navigate each core practice below:
           </p>
         </div>
@@ -63,7 +94,7 @@ export const ServicesSection = () => {
         {/* Secondary Contextual Navigation Bar (Part of Navigation System 2) */}
         <nav aria-label="Service Practices Switcher">
           <div className="services-nav-bar" role="tablist">
-            {servicesData.map((service) => (
+            {visibleServices.map((service) => (
               <button
                 key={service.id}
                 role="tab"
@@ -130,165 +161,7 @@ export const ServicesSection = () => {
             {activeService.description}
           </p>
 
-          {/* 1. DATA ANALYTICS: 4 Quadrants & Industries */}
-          {activeService.id === 'data-analytics' && (
-            <div>
-              <h4 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-2)' }}>The 4 Pillars of Analytics</h4>
-              <div className="quadrants-grid">
-                {activeService.quadrants.map((q, idx) => (
-                  <div key={idx} className="quadrant-card">
-                    <div className="quadrant-tag">Pillar 0{idx + 1}</div>
-                    <h5 style={{ fontSize: 'var(--font-size-md)', margin: '6px 0 10px', color: 'var(--color-text-tertiary)' }}>{q.title}</h5>
-                    <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-inverse)', marginBottom: 8 }}>
-                      <strong>Purpose:</strong> {q.purpose}
-                    </p>
-                    <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-muted)', marginBottom: 8 }}>
-                      <strong>Focus:</strong> {q.focus}
-                    </p>
-                    <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', marginBottom: 12 }}>
-                      <strong>Techniques:</strong> {q.tools}
-                    </p>
-                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                      {q.examples.map((ex, i) => (
-                        <span
-                          key={i}
-                          style={{
-                            fontSize: 'var(--font-size-xs)',
-                            background: 'var(--color-surface-base)',
-                            border: '1px solid var(--border-medium)',
-                            color: 'var(--color-text-secondary)',
-                            padding: '4px 10px',
-                            borderRadius: 'var(--radius-full)',
-                          }}
-                        >
-                          {ex}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Industry Grid */}
-              <div style={{ marginTop: 'var(--space-5)' }}>
-                <h4 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-2)' }}>Solutions Tailored for Every Industry</h4>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 'var(--space-2)' }}>
-                  {activeService.industries.map((ind, idx) => (
-                    <div
-                      key={idx}
-                      style={{
-                        padding: 'var(--space-2)',
-                        background: 'var(--color-surface-overlay)',
-                        border: '1px solid var(--border-subtle)',
-                        borderRadius: 'var(--radius-sm)',
-                      }}
-                    >
-                      <h6 style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', marginBottom: 6 }}>
-                        {ind.name}
-                      </h6>
-                      <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', margin: 0 }}>{ind.desc}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* 2. POWER BI: 6 Features & Portfolio */}
-          {activeService.id === 'power-bi' && (
-            <div>
-              <h4 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-2)' }}>Core Power BI Capabilities</h4>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-2)' }}>
-                {activeService.features.map((feat, idx) => (
-                  <div
-                    key={idx}
-                    style={{
-                      padding: 'var(--space-2)',
-                      background: 'var(--color-surface-overlay)',
-                      border: '1px solid var(--border-subtle)',
-                      borderRadius: 'var(--radius-sm)',
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-                      <CheckCircle2 size={16} style={{ color: 'var(--color-text-secondary)' }} aria-hidden="true" />
-                      <h5 style={{ fontSize: 'var(--font-size-md)', margin: 0, color: 'var(--color-text-tertiary)' }}>{feat.title}</h5>
-                    </div>
-                    <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-inverse)', margin: 0 }}>
-                      {feat.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Portfolio Dashboards */}
-              <div style={{ marginTop: 'var(--space-4)' }}>
-                <h4 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-2)' }}>Featured Power BI Deployments</h4>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 'var(--space-2)' }}>
-                  {activeService.portfolioDashboards.map((dash, idx) => (
-                    <div
-                      key={idx}
-                      style={{
-                        padding: 'var(--space-2)',
-                        background: 'var(--color-surface-overlay)',
-                        border: '1px solid var(--border-medium)',
-                        borderRadius: 'var(--radius-sm)',
-                      }}
-                    >
-                      <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', fontWeight: 600 }}>
-                        {dash.domain}
-                      </span>
-                      <h5 style={{ fontSize: 'var(--font-size-md)', margin: '4px 0 8px', color: 'var(--color-text-tertiary)' }}>{dash.name}</h5>
-                      <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>{dash.metrics}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* 3. TABLEAU: Workflow & Benefits */}
-          {activeService.id === 'tableau' && (
-            <div>
-              <h4 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-2)' }}>Our 6-Phase Tableau Delivery Framework</h4>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 'var(--space-2)' }}>
-                {activeService.workflow.map((phase, idx) => (
-                  <div
-                    key={idx}
-                    style={{
-                      padding: 'var(--space-2)',
-                      background: 'var(--color-surface-overlay)',
-                      border: '1px solid var(--border-subtle)',
-                      borderRadius: 'var(--radius-sm)',
-                    }}
-                  >
-                    <span style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--font-size-xs)', fontWeight: 600 }}>
-                      {phase.step}
-                    </span>
-                    <h5 style={{ fontSize: 'var(--font-size-md)', margin: '6px 0 8px', color: 'var(--color-text-tertiary)' }}>{phase.title}</h5>
-                    <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-inverse)', margin: 0 }}>
-                      {phase.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div style={{ marginTop: 'var(--space-4)', padding: 'var(--space-3)', background: 'var(--color-surface-overlay)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}>
-                <h5 style={{ fontSize: 'var(--font-size-md)', marginBottom: 12, color: 'var(--color-text-secondary)' }}>
-                  Proven Leadership Benefits
-                </h5>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
-                  {activeService.benefits.map((b, i) => (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 'var(--font-size-sm)', color: 'var(--color-text-inverse)' }}>
-                      <CheckCircle2 size={15} style={{ color: 'var(--color-text-secondary)' }} aria-hidden="true" />
-                      <span>{b}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* 4. DIGITAL MARKETING: 7 Pillars */}
+          {/* 1. DIGITAL MARKETING: 7 Pillars */}
           {activeService.id === 'digital-marketing' && (
             <div>
               <h4 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-2)' }}>7 Strategic Pillars for Sustainable Growth</h4>
@@ -316,12 +189,16 @@ export const ServicesSection = () => {
             </div>
           )}
 
-          {/* 5. WEB DEVELOPMENT: 12 Solution Archetypes */}
-          {activeService.id === 'web-development' && (
+          {/* 2. WEBSITE DEVELOPMENT & E-COMMERCE DEVELOPMENT */}
+          {(activeService.id === 'website-development' || activeService.id === 'ecommerce-development') && (
             <div>
-              <h4 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 8 }}>12 High-Converting Web Architectures</h4>
+              <h4 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 8 }}>
+                {activeService.id === 'website-development' ? 'Custom Web Architectures' : 'E-Commerce Capabilities'}
+              </h4>
               <p style={{ color: 'var(--color-text-inverse)', marginBottom: 'var(--space-3)' }}>
-                Tailored digital platforms built with modern technology, mobile-first responsiveness, and conversion architecture:
+                {activeService.id === 'website-development'
+                  ? 'Tailored digital platforms built with modern technology, mobile-first responsiveness, and conversion architecture:'
+                  : 'High-converting online storefronts built for speed, secure payments, and effortless inventory management:'}
               </p>
               <div className="archetype-grid">
                 {activeService.archetypes.map((arch, idx) => (
@@ -335,11 +212,86 @@ export const ServicesSection = () => {
                   </div>
                 ))}
               </div>
+              {activeService.ecommerceFeatures && (
+                <div style={{ marginTop: 'var(--space-4)', padding: 'var(--space-3)', background: 'var(--color-surface-overlay)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-medium)' }}>
+                  <h5 style={{ fontSize: 'var(--font-size-md)', marginBottom: 12, color: 'var(--color-text-secondary)' }}>
+                    Included Storefront Capabilities
+                  </h5>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
+                    {activeService.ecommerceFeatures.map((feat, i) => (
+                      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 'var(--font-size-sm)', color: 'var(--color-text-inverse)' }}>
+                        <CheckCircle2 size={15} style={{ color: 'var(--color-text-secondary)' }} aria-hidden="true" />
+                        <span>{feat}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
-          {/* 6. YOUTUBE & SOCIAL MEDIA */}
-          {activeService.id === 'youtube-social' && (
+          {/* 3. APP DEVELOPMENT, SOFTWARE SOLUTIONS & PERFORMANCE MARKETING */}
+          {(activeService.id === 'app-development' || activeService.id === 'software-solutions' || activeService.id === 'performance-marketing') && (
+            <div>
+              <h4 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-2)' }}>
+                {activeService.id === 'software-solutions'
+                  ? 'Software & POS Suite'
+                  : activeService.id === 'performance-marketing'
+                    ? 'Performance Marketing Capabilities'
+                    : 'Mobile & Application Engineering'}
+              </h4>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-2)' }}>
+                {activeService.features.map((feat, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      padding: 'var(--space-2)',
+                      background: 'var(--color-surface-overlay)',
+                      border: '1px solid var(--border-subtle)',
+                      borderRadius: 'var(--radius-sm)',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+                      <CheckCircle2 size={16} style={{ color: 'var(--color-text-secondary)' }} aria-hidden="true" />
+                      <h5 style={{ fontSize: 'var(--font-size-md)', margin: 0, color: 'var(--color-text-tertiary)' }}>{feat.title}</h5>
+                    </div>
+                    <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-inverse)', margin: 0 }}>
+                      {feat.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 4. SOCIAL MEDIA MARKETING */}
+          {activeService.id === 'social-media-marketing' && (
+            <div>
+              <h4 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-2)' }}>Social Media Growth Deliverables</h4>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 'var(--space-2)' }}>
+                {activeService.socialServices.map((item, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      padding: 'var(--space-2)',
+                      background: 'var(--color-surface-overlay)',
+                      border: '1px solid var(--border-subtle)',
+                      borderRadius: 'var(--radius-sm)',
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: 10
+                    }}
+                  >
+                    <CheckCircle2 size={16} style={{ color: 'var(--color-text-secondary)', flexShrink: 0, marginTop: 3 }} aria-hidden="true" />
+                    <span style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-inverse)' }}>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 5. YOUTUBE MARKETING */}
+          {activeService.id === 'youtube-marketing' && (
             <div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 'var(--space-2)', marginBottom: 'var(--space-4)' }}>
                 {activeService.youtubeImpact.stats.map((st, idx) => (
@@ -369,6 +321,38 @@ export const ServicesSection = () => {
                     &bull; {note}
                   </div>
                 ))}
+              </div>
+            </div>
+          )}
+
+          {/* 9. AFFILIATE MARKETING */}
+          {activeService.id === 'affiliate-campaigns' && (
+            <div>
+              <h4 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-2)' }}>Affiliate Ecosystem &amp; Process</h4>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 'var(--space-2)', marginBottom: 'var(--space-3)' }}>
+                {activeService.process.map((step, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      padding: 'var(--space-2)',
+                      background: 'var(--color-surface-overlay)',
+                      border: '1px solid var(--border-subtle)',
+                      borderRadius: 'var(--radius-sm)',
+                    }}
+                  >
+                    <span style={{ color: 'var(--color-text-secondary)', fontWeight: 600, fontSize: 'var(--font-size-xs)' }}>
+                      Step 0{idx + 1}
+                    </span>
+                    <h5 style={{ fontSize: 'var(--font-size-md)', margin: '6px 0 8px', color: 'var(--color-text-tertiary)' }}>{step.title}</h5>
+                    <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-inverse)', margin: 0 }}>{step.desc}</p>
+                  </div>
+                ))}
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
+                <a href="#affiliate" className="btn btn-secondary">
+                  <span>Explore Live Affiliate Payout Tiers</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </a>
               </div>
             </div>
           )}

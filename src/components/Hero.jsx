@@ -6,7 +6,7 @@ import { TiltCard3D } from './TiltCard3D';
 
 export const Hero = () => {
   return (
-    <section className="hero-section" aria-label="Hero Introduction">
+    <section id="home" className="hero-section" aria-label="Hero Introduction">
       <div className="container">
         {/* Dual-Column 3D Hero Layout */}
         <div
@@ -26,20 +26,20 @@ export const Hero = () => {
             {/* Badge */}
             <div className="badge">
               <span className="badge-dot" aria-hidden="true" />
-              <span>360° Partner for Digital Marketing &amp; Data Intelligence</span>
+              <span>360° Partner for Digital Marketing &amp; Software Solutions</span>
             </div>
 
             {/* Main Headline with Exo Ape editorial scale and Lausanne styling */}
             <h1 className="hero-headline" style={{ fontSize: 'clamp(36px, 5.2vw, 76px)', maxWidth: 760 }}>
               Where Marketing <span className="accent">Creativity</span> Meets{' '}
-              <span className="accent">Data Intelligence</span>.
+              <span className="accent">Digital Engineering</span>.
             </h1>
 
             {/* Description */}
             <p className="hero-description" style={{ fontSize: 'var(--font-size-md)', maxWidth: 640, margin: '0 0 var(--space-4) 0' }}>
-              We specialize in leveraging precision data architectures, high-impact marketing systems,
-              and measurable performance to scale modern enterprises. From predictive analytics to viral video funnels,
-              we turn raw telemetry into compound revenue growth.
+              We specialize in high-impact digital marketing, custom websites, e-commerce storefronts, and
+              scalable business software—from POS and hospitality systems to viral video funnels that turn attention
+              into compound revenue growth.
             </p>
 
             {/* Standardized Button System (Primary Standard Variant) */}
@@ -50,7 +50,7 @@ export const Hero = () => {
               </a>
               <a href="#contact" className="btn btn-secondary">
                 <BarChart3 size={15} aria-hidden="true" />
-                <span>Get Free BI &amp; Marketing Audit</span>
+                <span>Get Free Growth &amp; Web Audit</span>
               </a>
             </div>
 

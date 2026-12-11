@@ -2,18 +2,17 @@ import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { MarqueeRibbon } from './components/MarqueeRibbon';
-import { InteractiveDashboardPreview } from './components/InteractiveDashboardPreview';
 import { ServicesSection } from './components/ServicesSection';
 import { AboutSection } from './components/AboutSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { AffiliateExplorer } from './components/AffiliateExplorer';
-import { BlogSection } from './components/BlogSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { PrivacyModal } from './components/PrivacyModal';
 
 export function App() {
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
+  const [selectedServiceId, setSelectedServiceId] = useState('digital-marketing');
 
   return (
     <div className="app-root">
@@ -25,18 +24,22 @@ export function App() {
         Skip to main content
       </a>
 
-      <Navbar onOpenPrivacy={() => setIsPrivacyOpen(true)} />
+      <Navbar
+        onOpenPrivacy={() => setIsPrivacyOpen(true)}
+        onSelectService={(serviceId) => setSelectedServiceId(serviceId)}
+      />
 
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <MarqueeRibbon speed="28s" />
-        <InteractiveDashboardPreview />
-        <ServicesSection />
+        <ServicesSection
+          activeServiceId={selectedServiceId}
+          onSelectService={setSelectedServiceId}
+        />
         <AboutSection />
         <PortfolioSection />
         <AffiliateExplorer />
         <MarqueeRibbon reverse speed="34s" />
-        <BlogSection />
         <ContactSection />
       </main>
 

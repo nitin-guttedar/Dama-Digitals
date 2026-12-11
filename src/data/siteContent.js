@@ -1,7 +1,7 @@
 export const companyInfo = {
-  name: "DAMA Digital Analytics",
-  tagline: "Your 360° Partner for Digital Marketing & Data Analytics",
-  subTagline: "Turning Data into Decisions | Driving Growth with Data + Digital",
+  name: "DAMA Digital",
+  tagline: "Your 360° Partner for Digital Marketing & Software Solutions",
+  subTagline: "Creative Strategy | High-Converting Websites, Software & Digital Growth",
   phone: "9686195614",
   phoneFormatted: "+91 96861 95614",
   email: "anup@damadigitalanalytics.com",
@@ -10,7 +10,7 @@ export const companyInfo = {
   locations: [
     { city: "Gulbarga", label: "HQ & Operations" },
     { city: "Bengaluru", label: "Tech & Innovation Hub" },
-    { city: "Hyderabad", label: "Media & Analytics Lab" },
+    { city: "Hyderabad", label: "Media & Creative Lab" },
     { city: "Pune", label: "Enterprise Solutions" }
   ],
   globalNote: "Serving Clients Worldwide",
@@ -27,24 +27,24 @@ export const companyInfo = {
 export const heroStats = [
   { value: "53+", label: "Campaigns Delivered", sub: "High ROI digital executions" },
   { value: "240+", label: "Videos Optimized", sub: "YouTube SEO & reach" },
-  { value: "35%", label: "Ad Cost Reduction", sub: "Data-driven optimization" },
+  { value: "35%", label: "Ad Cost Reduction", sub: "Performance-driven optimization" },
   { value: "15+", label: "Global Brand Partners", sub: "BFSI, Crypto, Retail & Gaming" }
 ];
 
 export const aboutData = {
   expertise: "OUR EXPERTISE",
   storyTitle: "Our Story",
-  story: "At Dama Digital Analytics, we started with a simple belief — that businesses grow faster when creativity meets data. Too often, companies rely only on flashy campaigns or raw numbers, but the real magic happens when both work together. Founded with a passion for digital innovation, we bring together expertise in marketing strategy, content, paid media, and advanced data analytics. From startups to established enterprises, we've helped brands simplify decisions, engage audiences, and achieve measurable growth.",
+  story: "At Dama Digital, we started with a simple belief — that businesses grow faster when creative marketing meets reliable software engineering. Too often, companies settle for generic templates or disconnected campaigns, but real momentum happens when both work together. Founded with a passion for digital innovation, we bring together expertise in marketing strategy, content, paid media, custom websites, and business software.",
   missionTitle: "Our Mission",
-  mission: "To bridge the gap between digital marketing and data analytics, providing businesses with scalable, result-oriented solutions that deliver real, measurable impact. We craft campaigns that engage audiences, optimize performance, and drive sustainable growth.",
+  mission: "To bridge the gap between high-converting digital marketing and custom software development, providing businesses with scalable, result-oriented solutions that deliver real, measurable impact.",
   visionTitle: "Our Vision",
-  vision: "To become the most trusted 360° global partner for ambitious brands seeking exponential growth through analytics intelligence, digital innovation, and operational excellence.",
+  vision: "To become the most trusted 360° global partner for ambitious brands seeking exponential growth through creative marketing, custom web platforms, and operational software excellence.",
   whyChooseUs: [
     {
-      id: "data-driven",
-      title: "Data-Driven Strategies",
-      desc: "We build high-converting campaigns based on granular analytics, statistical insights, and real consumer behavior—never guesswork.",
-      icon: "Database"
+      id: "performance-first",
+      title: "Performance-First Strategies",
+      desc: "We build high-converting campaigns based on real audience behavior, funnel testing, and measurable ROI—never guesswork.",
+      icon: "TrendingUp"
     },
     {
       id: "result-oriented",
@@ -93,109 +93,12 @@ export const aboutData = {
 
 export const servicesData = [
   {
-    id: "data-analytics",
-    navLabel: "Data Analytics",
-    title: "Predictive & Business Analytics",
-    badge: "Intelligence Core",
-    tagline: "Empowering Every Industry With Data-Driven Dashboards & Reporting",
-    description: "At Dama Digital Analytics, we help businesses unlock the true potential of their data. Our team specializes in collecting, processing, and analyzing complex datasets to deliver actionable insights that drive smarter decisions. From real-time dashboards to predictive algorithms, we provide end-to-end solutions tailored to your business needs.",
-    quadrants: [
-      {
-        title: "Descriptive Analytics",
-        purpose: "Explains what happened in the past.",
-        focus: "Historical data, trends, and performance summaries.",
-        tools: "BI Reporting, dashboards, data visualization, statistical summaries.",
-        examples: ["Monthly sales reports", "Website traffic trends", "Customer purchase history"]
-      },
-      {
-        title: "Diagnostic Analytics",
-        purpose: "Explains why it happened.",
-        focus: "Root cause analysis, multi-variable correlation, drill-down investigations.",
-        tools: "Data mining, correlation matrices, variance analysis, anomaly detection.",
-        examples: ["Why sales dropped in a particular region", "Reasons behind customer churn", "Key drivers of margin swings"]
-      },
-      {
-        title: "Predictive Analytics",
-        purpose: "Forecasts what is likely to happen next.",
-        focus: "Historical patterns + statistical & machine learning models.",
-        tools: "Regression, classification, time-series forecasting, ML predictive models.",
-        examples: ["Customer lifetime value & churn risk", "Next quarter revenue forecast", "Fraud & anomaly detection"]
-      },
-      {
-        title: "Prescriptive Analytics",
-        purpose: "Recommends what actions should be taken.",
-        focus: "Simulates and suggests optimal actions to achieve desired targets.",
-        tools: "Optimization models, scenario simulation, decision trees, reinforcement algorithms.",
-        examples: ["Algorithmic dynamic pricing", "Delivery route & logistics optimization", "Personalized product recommendations"]
-      }
-    ],
-    industries: [
-      { name: "Retail & E-Commerce", desc: "Track sales trends, inventory turnover, SKU performance, and consumer checkout behavior." },
-      { name: "Banking & Finance", desc: "Analyze financial metrics, risk exposure, credit scoring, and compliance at a glance." },
-      { name: "Education & EdTech", desc: "Visualize academic progress, student engagement, course completion, and enrollment metrics." },
-      { name: "Healthcare & Pharma", desc: "Monitor patient flows, clinical outcomes, hospital beds, and resource utilization." },
-      { name: "Manufacturing & Supply Chain", desc: "Optimize production uptime, supply chain bottlenecks, vendor SLAs, and QA logs." },
-      { name: "Government & Public Sector", desc: "Enhance transparency and citizen outreach with data-driven public program reporting." }
-    ],
-    process: [
-      { step: "01", title: "Consultation & Audit", desc: "Deep dive to understand your organizational workflows, data silos, and KPI objectives." },
-      { step: "02", title: "Data Connection & ETL", desc: "Secure integration across SQL, Cloud, APIs, ERPs, CRMs, and raw data pipelines." },
-      { step: "03", title: "Custom BI Engineering", desc: "Architecting intuitive dashboards, interactive drill-downs, and automated reporting triggers." },
-      { step: "04", title: "Deployment & Training", desc: "End-to-end roll-out, team training sessions, and continuous optimization support." }
-    ]
-  },
-  {
-    id: "power-bi",
-    navLabel: "Power BI Solutions",
-    title: "Power BI Analytics & Dashboarding",
-    badge: "Microsoft Partner Stack",
-    tagline: "Turn Raw Data into Real-Time Decisions",
-    description: "We design, build, and manage Power BI enterprise solutions that boost visibility, accelerate reporting by 70%, and drive measurable business outcomes across your organization.",
-    features: [
-      { title: "Custom Dashboard Development", desc: "Visually captivating, branded executive dashboards for Sales, Finance, Marketing, and Operations with real-time refresh." },
-      { title: "Multi-Source Data Integration", desc: "Seamless connectors for Excel, SQL Server, Google Cloud, AWS, Salesforce, SAP, and custom REST APIs." },
-      { title: "Advanced DAX Modeling", desc: "Complex DAX measures, time intelligence formulas, custom KPIs, and deep-dive analytical models." },
-      { title: "Automated Report Scheduling", desc: "Scheduled email delivery, role-based row-level security (RLS), and unified access across web, mobile, and desktop." },
-      { title: "Business Performance Insights", desc: "Customer segmentation cohorts, product affinity analysis, marketing attribution, and cost optimization tracking." },
-      { title: "Enterprise Training & Support", desc: "Hands-on team training, documentation, and continuous maintenance to ensure maximum internal adoption." }
-    ],
-    portfolioDashboards: [
-      { name: "Healthcare Prism Insurance", domain: "Healthcare Claims", metrics: "99.4% Claim Accuracy, 42k Patients" },
-      { name: "E-Commerce Omni Sales", domain: "Retail & D2C", metrics: "$4.8M Tracked, 3.4x ROAS, 18% Churn Drop" },
-      { name: "Fintech UPI Transaction Monitor", domain: "Banking & FinTech", metrics: "1.2M Transactions/day, 99.98% Uptime" },
-      { name: "Customer Feedback Sentiment Matrix", domain: "SaaS & CX", metrics: "88 Net Promoter Score, Real-time Alerts" }
-    ],
-    cta: "Request a Free Power BI Dashboard Audit"
-  },
-  {
-    id: "tableau",
-    navLabel: "Tableau Solutions",
-    title: "Tableau Interactive Dashboards",
-    badge: "Enterprise Data Viz",
-    tagline: "Unlock the Power of Visual Data Storytelling",
-    description: "Unlock the full potential of your business intelligence with our custom Tableau solutions. We specialize in building interactive, high-velocity dashboards that empower leadership teams to make decisive moves fast.",
-    workflow: [
-      { step: "Phase 1", title: "Requirement Gathering", desc: "Map critical business objectives, KPIs, stakeholders, data governance, and visualization benchmarks." },
-      { step: "Phase 2", title: "Data Prep & Integration", desc: "Clean, transform, and normalize data using Tableau Prep, SQL, and enterprise data warehouses." },
-      { step: "Phase 3", title: "Dashboard Architecture", desc: "Craft intuitive visual hierarchies, cross-filters, parameters, and interactive visual narratives." },
-      { step: "Phase 4", title: "Review & Iteration", desc: "Collaborate with stakeholders, refine visualizations, and fine-tune drill-down depths." },
-      { step: "Phase 5", title: "Deployment & Training", desc: "Publish to Tableau Server / Cloud, configure user permissions, and host training workshops." },
-      { step: "Phase 6", title: "Ongoing Optimization", desc: "Performance monitoring, extract refreshes, and incremental feature upgrades as metrics evolve." }
-    ],
-    benefits: [
-      "Save 15+ hours weekly with automated, real-time reporting",
-      "Identify emerging market patterns, risks, and margin leaks faster",
-      "Empower non-technical teams with intuitive self-service visual exploration",
-      "Foster data-driven alignment across leadership and departmental units"
-    ]
-  },
-  {
     id: "digital-marketing",
     navLabel: "Digital Marketing",
     title: "Full-Funnel Digital Marketing",
     badge: "360° Growth",
     tagline: "Strategic Brand Growth & ROI-Driven Campaigns",
-    description: "At Dama Digital Analytics, we craft customized digital marketing strategies that maximize your return on ad spend. From building awareness to driving high-ticket conversions, we combine creative assets, behavioral data, and programmatic technology to make your brand dominate.",
+    description: "At Dama Digital, we craft customized digital marketing strategies that maximize your return on ad spend. From building awareness to driving high-ticket conversions, we combine creative assets, audience insights, and programmatic technology to make your brand dominate.",
     pillars: [
       { title: "Website Design & Development", desc: "Fast, conversion-focused digital storefronts engineered to convert visitors into customers." },
       { title: "Social Media Marketing", desc: "Engage, grow, and monetize audiences on Meta, LinkedIn, Instagram, and X with viral creatives." },
@@ -203,29 +106,71 @@ export const servicesData = [
       { title: "Influencer Marketing", desc: "Targeted partnerships with vetted creators that build social proof and immediate brand affinity." },
       { title: "Social Media Management", desc: "360° content calendar, creative graphics, video reels, posting automation, and brand reputation management." },
       { title: "E-Commerce Optimization", desc: "End-to-end shopping experience, catalog SEO, abandoned cart automation, and upsell funnels." },
-      { title: "Data-Driven Media Planning", desc: "Strategic channel allocation and ad placements engineered for maximum customer acquisition efficiency." }
+      { title: "Strategic Media Planning", desc: "Targeted channel allocation and ad placements engineered for maximum customer acquisition efficiency." }
     ]
   },
   {
-    id: "web-development",
-    navLabel: "Web & E-Commerce",
-    title: "Custom Web & E-Commerce Development",
+    id: "performance-marketing",
+    navLabel: "Performance Marketing",
+    title: "ROI-Focused Performance Marketing",
+    badge: "Paid Acquisition",
+    tagline: "Scalable Customer Acquisition & Measurable ROAS",
+    description: "We engineer high-converting paid acquisition campaigns across Google, Meta, YouTube, and programmatic networks—optimizing every rupee spent for qualified leads, lower CPA, and maximum return on ad spend.",
+    features: [
+      { title: "Google Search & Shopping Ads", desc: "High-intent search capture, Performance Max, and Shopping feed optimization to drive ready-to-buy traffic." },
+      { title: "Meta & Paid Social Funnels", desc: "Full-funnel Meta (Instagram & Facebook) and LinkedIn lead generation with rapid creative testing." },
+      { title: "Retargeting & Cart Recovery", desc: "Dynamic audience retargeting sequences that bring back high-intent visitors and recover abandoned checkouts." },
+      { title: "Conversion Rate Optimization (CRO)", desc: "A/B testing ad creatives, headlines, and funnel steps to steadily lower cost-per-acquisition." },
+      { title: "High-Converting Landing Pages", desc: "Dedicated campaign landing pages engineered for fast load times, clear offers, and instant lead capture." },
+      { title: "ROAS & Budget Scaling", desc: "Disciplined bid management and budget allocation focused strictly on qualified pipeline and revenue." }
+    ]
+  },
+  {
+    id: "software-solutions",
+    navLabel: "Software Solutions",
+    title: "Enterprise Software & POS Solutions",
+    badge: "Custom Software",
+    tagline: "End-to-End Business Software, POS & Hospitality Systems",
+    description: "We engineer reliable, scalable software tailored to your industry—from custom websites and retail POS systems to full-scale hospital, educational, and hotel management platforms.",
+    features: [
+      { title: "All Types of Custom Websites", desc: "Responsive corporate websites, brand portals, booking platforms, and conversion-focused web experiences." },
+      { title: "Restaurants POS", desc: "Fast billing, table & KOT management, digital menu ordering, and inventory control for restaurants and cafes." },
+      { title: "Kiran's POS", desc: "Streamlined retail and kirana point-of-sale billing, barcode scanning, GST invoicing, and stock tracking." },
+      { title: "School & College Software", desc: "Complete campus ERP for admissions, attendance, fee management, gradebooks, timetables, and parent portals." },
+      { title: "Hospital Software", desc: "Clinic and multi-speciality hospital management covering OPD/IPD, patient records, billing, pharmacy, and lab reports." },
+      { title: "Hotel PMS Software with Channel Manager", desc: "Unified Property Management System for front-desk, room inventory, check-in/out, billing, and real-time OTA channel sync." }
+    ]
+  },
+  {
+    id: "website-development",
+    navLabel: "Website Development",
+    title: "Custom Website Development",
     badge: "Modern Engineering",
-    tagline: "Future-Ready, High-Performance Digital Experiences",
+    tagline: "Fast, Conversion-Focused Digital Platforms",
     description: "We engineer lightning-fast, secure, and conversion-optimized websites tailored for startups, growing brands, and enterprise leaders.",
     archetypes: [
-      { title: "Restaurant Online Ordering", desc: "Integrated digital menus, instant UPI/card payment checkout, and live delivery status tracking." },
-      { title: "Healthcare Appointment Booking", desc: "HIPAA-conscious clinic portals with doctor schedules, automated booking, and tele-consult logs." },
-      { title: "Travel & Tourism Portals", desc: "Dynamic travel itinerary builders, package checkout, booking engine, and destination review blogs." },
+      { title: "Healthcare Appointment Portals", desc: "Clinic and hospital portals with department directories, doctor schedules, automated booking, and 24x7 emergency access." },
+      { title: "Hospitality & Resort Websites", desc: "Immersive room galleries, dynamic pricing calendars, direct reservation engines, and concierge booking." },
+      { title: "Wellness & Spa Experiences", desc: "Editorial wellness websites showcasing therapy menus, couple experiences, and direct appointment discovery." },
+      { title: "Events & Portfolio Studios", desc: "Visual portfolio and inquiry platforms for wedding planners, event studios, and creative agencies." },
       { title: "Real Estate & Property Portals", desc: "Interactive property listings, advanced geographical filters, virtual tours, and CRM lead capture." },
-      { title: "Blockchain & Trading Platforms", desc: "Sleek, high-security interfaces for Web3 communities, tokenomics showcases, and crypto awareness." },
-      { title: "Fitness & Wellness Portals", desc: "Mobile-first trainer booking systems, membership subscriptions, class schedules, and meal plans." },
-      { title: "E-Learning & LMS Platforms", desc: "Scalable course management, video streaming, student dashboards, quizzes, and automated certifications." },
-      { title: "Education Management Systems", desc: "Institutional portals for schools & colleges with student profiles, gradebooks, and exam result publication." },
-      { title: "Hotels & Luxury Resorts", desc: "Immersive room galleries, dynamic pricing calendars, direct reservation engines, and concierge booking." },
-      { title: "Fashion & Lifestyle Stores", desc: "Trend-driven lookbooks, wishlist modules, size guides, influencer showcases, and frictionless checkout." },
-      { title: "Event Management & Ticketing", desc: "Dynamic event calendars, multi-tier QR ticketing, RSVP handling, and speaker spotlights." },
-      { title: "Luxury Jewelry & Boutiques", desc: "High-end product showcase with 360° asset views, custom engraving requests, and insured shipping checkouts." }
+      { title: "Education & Training Platforms", desc: "Institutional and training websites presenting structured courses, schedules, and student enrollment flows." }
+    ]
+  },
+  {
+    id: "ecommerce-development",
+    navLabel: "E-Commerce Development",
+    title: "E-Commerce Storefront Engineering",
+    badge: "Commerce Scale",
+    tagline: "High-Converting Online Stores Built for Revenue",
+    description: "End-to-end e-commerce development engineered for speed, frictionless checkout, catalog SEO, and seamless ERP/payment integrations.",
+    archetypes: [
+      { title: "D2C Brand Storefronts", desc: "Custom responsive storefront architecture designed for high average order value and brand storytelling." },
+      { title: "Fashion & Lifestyle Stores", desc: "Trend-driven lookbooks, wishlist modules, size guides, and frictionless mobile checkout." },
+      { title: "Restaurant Online Ordering", desc: "Integrated digital menus, instant UPI/card payment checkout, and live delivery status tracking." },
+      { title: "Luxury Boutiques & Jewelry", desc: "High-end product showcases with 360° asset views, custom requests, and insured shipping checkouts." },
+      { title: "Multi-Gateway Checkout", desc: "Seamless UPI, Net Banking, Cards, Razorpay, and international payment integrations." },
+      { title: "Catalog & ERP Integration", desc: "Dynamic catalog, real-time inventory sync, automated SEO schema, and logistics partner integration." }
     ],
     ecommerceFeatures: [
       "Custom responsive storefront architecture",
@@ -237,12 +182,43 @@ export const servicesData = [
     ]
   },
   {
-    id: "youtube-social",
-    navLabel: "Social & YouTube",
-    title: "Social Media & YouTube Marketing",
-    badge: "Audience Magnet",
-    tagline: "Building Engaging Communities & Driving Predictable Conversions",
-    description: "From video SEO and channel audits to high-converting Meta and LinkedIn paid campaigns, we put your brand in front of millions of active buyers.",
+    id: "app-development",
+    navLabel: "App Development",
+    title: "Cross-Platform Mobile & Web App Development",
+    badge: "iOS & Android",
+    tagline: "Production-Grade Applications Built for Scale",
+    description: "We architect and ship high-performance cross-platform mobile applications (iOS & Android) and full-stack web apps with modern state management, offline-first resilience, and secure cloud integrations.",
+    features: [
+      { title: "React Native (iOS & Android)", desc: "Single-codebase cross-platform mobile apps with native performance, smooth animations, and App Store / Play Store release management." },
+      { title: "Custom Native Modules & Bridges", desc: "Deep linking, push notifications, biometric authentication, and custom native hardware integrations." },
+      { title: "Offline-First & Local Persistence", desc: "Resilient local caching with SQLite and Redux Persist so users stay productive even on low connectivity." },
+      { title: "Cloud Auth & Payment Gateways", desc: "Secure OAuth 2.0, JWT, AWS Cognito/Amplify, and Razorpay/Stripe payment flows built in." },
+      { title: "LMS & Enterprise Portals", desc: "Scalable e-learning, booking, and operational apps with video streaming, live scoring, and automated PDF reporting." },
+      { title: "CI/CD & Release Engineering", desc: "Automated builds, semantic versioning, crash analytics, and zero-downtime production rollouts." }
+    ]
+  },
+  {
+    id: "social-media-marketing",
+    navLabel: "Social Media Marketing",
+    title: "Social Media Marketing & Brand Growth",
+    badge: "Community & Paid Social",
+    tagline: "Building Engaged Communities & Driving Predictable Conversions",
+    description: "From organic content calendars and viral short-form reels to high-converting Meta and LinkedIn paid campaigns, we turn social channels into consistent revenue engines.",
+    socialServices: [
+      "Social Media Strategy & Platform Selection (Meta, LinkedIn, X, Instagram)",
+      "High-Impact Creative Production (Reels, Infographics, Carousels)",
+      "Precision Paid Campaigns (Conversion campaigns, B2B LinkedIn Lead Gen)",
+      "Active Community & Reputation Management",
+      "Monthly Insight Dashboards with actionable conversion telemetry"
+    ]
+  },
+  {
+    id: "youtube-marketing",
+    navLabel: "YouTube Marketing",
+    title: "YouTube Channel Growth & Video SEO",
+    badge: "Video Mastery",
+    tagline: "Turn Video Content Into Your Primary Acquisition Engine",
+    description: "We optimize YouTube channels from the ground up—combining keyword-driven video SEO, high-CTR thumbnails, retention hooks, and creator sponsorships to drive compounding organic and paid views.",
     youtubeImpact: {
       stats: [
         { count: "53+", label: "Successful Campaigns Delivered", detail: "Executed with verified positive ROI & brand uplift" },
@@ -254,14 +230,7 @@ export const servicesData = [
         "Helped a high-growth FinTech startup increase active YouTube subscribers by 120% in 90 days.",
         "Engineered and managed an educational campaign that achieved 1,000,000+ organic views in under 60 days."
       ]
-    },
-    socialServices: [
-      "Social Media Strategy & Platform Selection (Meta, LinkedIn, X, Instagram)",
-      "High-Impact Creative Production (Reels, Infographics, Carousel Carousels)",
-      "Precision Paid Campaigns (Conversion campaigns, B2B LinkedIn Lead Gen)",
-      "Active Community & Reputation Management",
-      "Monthly Insight Dashboards with actionable conversion telemetry"
-    ]
+    }
   },
   {
     id: "influencer-marketing",
@@ -285,21 +254,21 @@ export const servicesData = [
   {
     id: "media-planning",
     navLabel: "Media Planning",
-    title: "Data-Led Media Planning Strategy",
+    title: "Strategic Media Planning",
     badge: "Budget Optimization",
     tagline: "Maximize Ad Spend Efficiency Across Every Touchpoint",
-    description: "Media planning is the strategic science of identifying, buying, and optimizing the highest-performing channels for your brand. We analyze consumer behavior, allocate capital rigorously, and monitor real-time attribution so no dollar goes to waste.",
+    description: "Media planning is the strategic science of identifying, buying, and optimizing the highest-performing channels for your brand. We analyze audience behavior, allocate capital rigorously, and monitor live campaign performance so no dollar goes to waste.",
     coreCapabilities: [
-      { title: "Audience Research & Profiling", desc: "Granular demographic, psychographic, and behavioral analysis to pinpoint ideal buyers." },
+      { title: "Audience Research & Profiling", desc: "Granular demographic, psychographic, and behavioral insights to pinpoint ideal buyers." },
       { title: "Channel Mix Strategy", desc: "Balanced distribution across Google Ads, Social Media, Programmatic, YouTube, and Print/OOH." },
       { title: "Budget & Bid Optimization", desc: "Dynamic budget reallocation based on CPA, ROAS, and customer lifetime value metrics." },
-      { title: "Real-Time Campaign Tracking", desc: "Live analytics to detect ad fatigue, bid fluctuations, and conversion bottlenecks immediately." },
+      { title: "Real-Time Campaign Tracking", desc: "Live campaign monitoring to detect ad fatigue, bid fluctuations, and conversion bottlenecks immediately." },
       { title: "Cross-Channel Integration", desc: "Unified messaging and creative consistency across every touchpoint in the consumer journey." }
     ]
   },
   {
     id: "affiliate-campaigns",
-    navLabel: "Affiliate Campaigns",
+    navLabel: "Affiliate Marketing",
     title: "Dama Affiliate Network & Payouts",
     badge: "Performance Ecosystem",
     tagline: "Smart Affiliate Marketing Engineered for Scale",
@@ -332,12 +301,12 @@ export const portfolioCases = [
   {
     id: "ecommerce-brand",
     client: "National E-Commerce Retailer",
-    category: "Data Analytics & Digital Marketing",
+    category: "Performance & Digital Marketing",
     lead: "Ravi Sharma, Marketing Head",
     statNumber: "35%",
     statLabel: "Ad Spend Cost Reduction",
-    desc: "Implemented automated conversion tracking, granular cohort segmentation, and dynamic retargeting to lower ad spend while scaling total net transaction volume.",
-    quote: "Dama Digital Analytics helped us streamline our campaigns with actionable insights. Their data-driven approach cut down ad costs by 35% while boosting conversions. A true growth partner."
+    desc: "Implemented automated conversion tracking, granular audience segmentation, and dynamic retargeting to lower ad spend while scaling total net transaction volume.",
+    quote: "Dama Digital helped us streamline our campaigns with actionable insights. Their performance-driven approach cut down ad costs by 35% while boosting conversions. A true growth partner."
   },
   {
     id: "fintech-scale",
@@ -358,16 +327,6 @@ export const portfolioCases = [
     statLabel: "Organic Views in 60 Days",
     desc: "Executed a multi-tier creator activation campaign across Instagram Reels and YouTube Shorts that drove record student signups.",
     quote: "The team's ability to pair creative creator storytelling with precise attribution made all the difference."
-  },
-  {
-    id: "enterprise-bi",
-    client: "Multi-Speciality Healthcare Network",
-    category: "Power BI Analytics",
-    lead: "Chief Operating Officer",
-    statNumber: "99.4%",
-    statLabel: "Operational Reporting Accuracy",
-    desc: "Consolidated 4 hospital locations, billing ERPs, and patient logs into an automated real-time executive Power BI dashboard.",
-    quote: "We eliminated 20+ hours of manual spreadsheet compiling every Monday morning."
   },
   {
     id: "walnut-spa-bidar",

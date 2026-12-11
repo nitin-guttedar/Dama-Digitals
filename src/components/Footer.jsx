@@ -27,13 +27,13 @@ export const Footer = ({ onOpenPrivacy }) => {
                   DAMA DIGITAL
                 </div>
                 <div style={{ fontSize: '10px', color: 'var(--color-text-secondary)', fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-                  ANALYTICS &bull; INDIA
+                  DIGITAL &bull; INDIA
                 </div>
               </div>
             </div>
 
             <p style={{ color: 'var(--color-text-inverse)', fontSize: 'var(--font-size-sm)', lineHeight: '22px', maxWidth: 360, marginBottom: 18 }}>
-              {companyInfo.tagline}. Precision data architectures, executive intelligence dashboards, and full-funnel digital execution.
+              {companyInfo.tagline}. Custom websites, business software systems, and full-funnel digital execution.
             </p>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)' }}>
@@ -49,11 +49,9 @@ export const Footer = ({ onOpenPrivacy }) => {
             </h4>
             <ul className="footer-links-list">
               <li><a href="#services">All Services</a></li>
-              <li><a href="#interactive-bi">Interactive BI</a></li>
               <li><a href="#about">About &amp; Story</a></li>
               <li><a href="#portfolio">Client Work</a></li>
               <li><a href="#affiliate">Affiliate Network</a></li>
-              <li><a href="#blog">2026 Playbook</a></li>
               <li><a href="#contact">Get in Touch</a></li>
             </ul>
           </div>
@@ -64,9 +62,9 @@ export const Footer = ({ onOpenPrivacy }) => {
               Core Practices
             </h4>
             <ul className="footer-links-list">
-              <li><a href="#services">Power BI Dashboards</a></li>
-              <li><a href="#services">Tableau Visual Analytics</a></li>
-              <li><a href="#services">Predictive Data Modeling</a></li>
+              <li><a href="#services">Full-Funnel Digital Marketing</a></li>
+              <li><a href="#services">Web &amp; E-Commerce Systems</a></li>
+              <li><a href="#services">YouTube &amp; Influencer Growth</a></li>
             </ul>
           </div>
 

@@ -3,6 +3,9 @@ import { Phone, Mail, MapPin, Send, CheckCircle2, MessageSquare, AlertCircle } f
 import confetti from 'canvas-confetti';
 import { companyInfo } from '../data/siteContent';
 
+const WIX_WEBHOOK_URL =
+  'https://manage.wix.com/_api/webhook-trigger/report/d0aa7a21-e302-45c5-a2f9-b9f856fc8271/c90c82dd-e4eb-434b-9cf7-200ef7c1cb9c';
+
 export const ContactSection = () => {
   const [formData, setFormData] = useState({
     firstName: '',
@@ -10,7 +13,7 @@ export const ContactSection = () => {
     email: '',
     phone: '',
     company: '',
-    serviceInterest: 'Data Analytics & Power BI',
+    serviceInterest: 'Digital Marketing Campaigns',
     message: ''
   });
 
@@ -23,7 +26,7 @@ export const ContactSection = () => {
     if (errorMessage) setErrorMessage('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.email || !formData.firstName) {
       setErrorMessage('Please complete all required fields.');
@@ -31,22 +34,68 @@ export const ContactSection = () => {
     }
 
     setIsLoading(true);
+    setErrorMessage('');
 
-    // Simulate async submission with token 500ms duration
-    setTimeout(() => {
-      setIsLoading(false);
-      setSubmitted(true);
+    const payload = {
+      firstName: formData.firstName.trim(),
+      lastName: formData.lastName.trim(),
+      fullName: `${formData.firstName} ${formData.lastName}`.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+      company: formData.company.trim(),
+      serviceInterest: formData.serviceInterest,
+      message: formData.message.trim(),
+      submittedAt: new Date().toISOString(),
+      source: 'DAMA Digital Analytics Website'
+    };
 
-      try {
-        confetti({
-          particleCount: 60,
-          spread: 60,
-          origin: { y: 0.6 }
-        });
-      } catch (err) {
-        // Fallback gracefully
+    try {
+      const response = await fetch(WIX_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        throw new Error(`Webhook responded with status ${response.status}`);
       }
-    }, 600);
+    } catch (err) {
+      // Fallback for browsers when Wix webhook omits CORS headers on preflight
+      try {
+        await fetch(WIX_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify(payload)
+        });
+      } catch (fallbackErr) {
+        setIsLoading(false);
+        setErrorMessage('Unable to send your request right now. Please try again or email us directly.');
+        return;
+      }
+    }
+
+    setIsLoading(false);
+    setSubmitted(true);
+    setFormData({
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: '',
+      company: '',
+      serviceInterest: 'Digital Marketing Campaigns',
+      message: ''
+    });
+
+    try {
+      confetti({
+        particleCount: 60,
+        spread: 60,
+        origin: { y: 0.6 }
+      });
+    } catch (err) {
+      // Fallback gracefully
+    }
   };
 
   return (
@@ -61,8 +110,8 @@ export const ContactSection = () => {
             Let&rsquo;s Build Your <span className="accent-text">Growth Architecture</span>
           </h2>
           <p>
-            Whether you have an upcoming enterprise initiative, require an independent BI audit,
-            or wish to evaluate our affiliate network, our senior partners are ready to assist.
+            Whether you have an upcoming website, software, or marketing initiative, or wish to evaluate our
+            affiliate network, our senior partners are ready to assist.
           </p>
         </div>
 
@@ -167,8 +216,8 @@ export const ContactSection = () => {
                 </div>
                 <h3 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 12, fontWeight: 400 }}>Inquiry Transmitted</h3>
                 <p style={{ color: 'var(--color-text-inverse)', fontSize: 'var(--font-size-sm)', lineHeight: '24px', maxWidth: 440, margin: '0 auto 24px' }}>
-                  Your technical brief has been received. A senior strategy lead from DAMA Digital Analytics
-                  will analyze your telemetry targets and contact you within 2 hours.
+                  Your technical brief has been received. A senior strategy lead from DAMA Digital
+                  will review your project requirements and contact you within 2 hours.
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
@@ -286,14 +335,16 @@ export const ContactSection = () => {
                       className="form-control"
                       style={{ cursor: 'pointer' }}
                     >
-                      <option value="Data Analytics & Power BI">Data Analytics & Power BI</option>
-                      <option value="Tableau Dashboard Solutions">Tableau Dashboard Solutions</option>
-                      <option value="Digital Marketing Campaigns">Digital Marketing Campaigns</option>
-                      <option value="Web & E-Commerce Development">Web & E-Commerce Development</option>
-                      <option value="YouTube & Social Media Marketing">YouTube & Social Media Marketing</option>
-                      <option value="Influencer Collaborations">Influencer Collaborations</option>
-                      <option value="Affiliate Network Partnership">Affiliate Network Partnership</option>
-                      <option value="Media Planning Strategy">Media Planning Strategy</option>
+                      <option value="Digital Marketing Campaigns">Digital Marketing</option>
+                      <option value="Performance Marketing">Performance Marketing</option>
+                      <option value="Website Development">Website Development</option>
+                      <option value="E-Commerce Development">E-Commerce Development</option>
+                      <option value="App Development">App Development</option>
+                      <option value="Social Media Marketing">Social Media Marketing</option>
+                      <option value="YouTube Marketing">YouTube Marketing</option>
+                      <option value="Media Planning">Media Planning</option>
+                      <option value="Influencer Marketing">Influencer Marketing</option>
+                      <option value="Affiliate Marketing">Affiliate Marketing</option>
                     </select>
                   </div>
                 </div>
@@ -303,7 +354,7 @@ export const ContactSection = () => {
                   <textarea
                     id="input-message"
                     name="message"
-                    placeholder="Describe your current data pipelines, marketing challenges, or timeline requirements..."
+                    placeholder="Describe your website, software, or marketing goals and timeline requirements..."
                     value={formData.message}
                     onChange={handleChange}
                     className="form-control"

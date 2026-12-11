@@ -6,10 +6,11 @@ import { TiltCard3D } from './TiltCard3D';
 export const PortfolioSection = () => {
   const [filter, setFilter] = useState('all');
 
+  const visibleCases = portfolioCases.filter((c) => c.id !== 'enterprise-bi');
+
   const filteredCases = filter === 'all'
-    ? portfolioCases
-    : portfolioCases.filter((c) => {
-        if (filter === 'analytics') return c.category.includes('Analytics') || c.category.includes('BI');
+    ? visibleCases
+    : visibleCases.filter((c) => {
         if (filter === 'marketing') return c.category.includes('Marketing') || c.category.includes('Video') || c.category.includes('Influencer');
         if (filter === 'web') return c.category.includes('Web Delivery');
         return true;
@@ -35,7 +36,6 @@ export const PortfolioSection = () => {
             {[
               { id: 'all', label: 'All Projects' },
               { id: 'web', label: 'Web Delivery' },
-              { id: 'analytics', label: 'Analytics & BI' },
               { id: 'marketing', label: 'Performance & Video' }
             ].map((tab) => (
               <button
@@ -160,10 +160,10 @@ export const PortfolioSection = () => {
         >
           <div>
             <h4 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 4, fontWeight: 400 }}>
-              Need Measurable Analytics &amp; Performance Transformation?
+              Need Measurable Marketing &amp; Web Transformation?
             </h4>
             <p style={{ color: 'var(--color-text-inverse)', margin: 0, fontSize: 'var(--font-size-sm)' }}>
-              Let our senior data architects audit your existing campaigns and reporting pipelines.
+              Let our senior marketing and software architects audit your existing campaigns and digital platforms.
             </p>
           </div>
           <a href="#contact" className="btn btn-primary">

@@ -8,13 +8,13 @@ import React from 'react';
 export const MarqueeRibbon = ({ reverse = false, speed = '32s' }) => {
   const items = [
     'CREATIVE ENGINEERING',
-    'PREDICTIVE TELEMETRY',
+    'CUSTOM WEBSITES & APPS',
     'EXO APE TOKEN ARCHITECTURE',
     'WCAG 2.2 AA VERIFIED',
-    'FULL-FUNNEL ANALYTICS',
-    'DATA INTELLIGENCE',
+    'FULL-FUNNEL MARKETING',
+    'POS & HOSPITALITY SOFTWARE',
     'HIGH-CONVERTING DIGITAL SYSTEMS',
-    'POWER BI & TABLEAU CORE'
+    'SOCIAL & VIDEO GROWTH'
   ];
 
   return (

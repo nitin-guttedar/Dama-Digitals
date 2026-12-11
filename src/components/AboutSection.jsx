@@ -46,11 +46,11 @@ export const AboutSection = () => {
             <span>Foundations &amp; Ethos</span>
           </div>
           <h2>
-            Architecting Growth Where <span className="accent-text">Creativity Meets Data</span>
+            Architecting Growth Where <span className="accent-text">Creativity Meets Engineering</span>
           </h2>
           <p>
-            Too often, enterprises rely solely on flashy brand campaigns or cold telemetry. At DAMA Digital Analytics,
-            compound growth occurs when creative engineering and statistical rigor work as one unified system.
+            Too often, enterprises rely solely on flashy brand campaigns or cold telemetry. At DAMA Digital,
+            compound growth occurs when creative marketing and custom software engineering work as one unified system.
           </p>
         </div>
 
