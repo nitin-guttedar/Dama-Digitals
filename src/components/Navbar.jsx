@@ -159,11 +159,6 @@ export const Navbar = ({ onSelectService }) => {
                 </a>
               </li>
               <li>
-                <a href="#portfolio" className="nav-link-item">
-                  Our Work
-                </a>
-              </li>
-              <li>
                 <a href="#contact" className="nav-link-item">
                   Contact
                 </a>
@@ -175,7 +170,7 @@ export const Navbar = ({ onSelectService }) => {
           <div className="nav-actions">
             <a
               href={`tel:${companyInfo.phone}`}
-              className="btn btn-secondary"
+              className="btn btn-secondary nav-phone-btn"
               title="Direct Telephone Inquiries"
               aria-label={`Call us at ${companyInfo.phoneFormatted}`}
             >
@@ -300,16 +295,6 @@ export const Navbar = ({ onSelectService }) => {
                 className="mobile-nav-link"
               >
                 <span>Why Choose Us</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a
-                href="#portfolio"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mobile-nav-link"
-              >
-                <span>Our Work</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </li>

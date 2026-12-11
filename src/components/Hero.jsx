@@ -9,18 +9,7 @@ export const Hero = () => {
     <section id="home" className="hero-section" aria-label="Hero Introduction">
       <div className="container">
         {/* Dual-Column 3D Hero Layout */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1.25fr 1fr',
-            gap: 'var(--space-4)',
-            alignItems: 'center',
-            minHeight: '520px',
-            position: 'relative',
-            zIndex: 1
-          }}
-          className="hero-grid-layout"
-        >
+        <div className="hero-grid-layout">
           {/* Left Column: Editorial Display Typography */}
           <div className="hero-content reveal-up" style={{ textAlign: 'left', margin: 0 }}>
             {/* Badge */}
@@ -30,13 +19,13 @@ export const Hero = () => {
             </div>
 
             {/* Main Headline with Exo Ape editorial scale and Lausanne styling */}
-            <h1 className="hero-headline" style={{ fontSize: 'clamp(36px, 5.2vw, 76px)', maxWidth: 760 }}>
+            <h1 className="hero-headline">
               Where Marketing <span className="accent">Creativity</span> Meets{' '}
               <span className="accent">Digital Engineering</span>.
             </h1>
 
             {/* Description */}
-            <p className="hero-description" style={{ fontSize: 'var(--font-size-md)', maxWidth: 640, margin: '0 0 var(--space-4) 0' }}>
+            <p className="hero-description">
               We specialize in high-impact digital marketing, custom websites, e-commerce storefronts, and
               scalable business software—from POS and hospitality systems to viral video funnels that turn attention
               into compound revenue growth.
@@ -55,20 +44,8 @@ export const Hero = () => {
             </div>
 
             {/* Global Serving Banner */}
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '10px',
-                padding: '8px 18px',
-                borderRadius: 'var(--radius-full)',
-                background: 'var(--color-surface-raised)',
-                border: '1px solid var(--border-subtle)',
-                fontSize: 'var(--font-size-xs)',
-                color: 'var(--color-text-inverse)',
-              }}
-            >
-              <Globe size={14} style={{ color: 'var(--color-text-secondary)' }} aria-hidden="true" />
+            <div className="hero-hubs-banner">
+              <Globe size={14} style={{ color: 'var(--color-text-secondary)', flexShrink: 0 }} aria-hidden="true" />
               <span>
                 <strong>Operational Hubs:</strong> Gulbarga &bull; Hyderabad &bull; Pune &bull; Bengaluru &mdash;{' '}
                 <span style={{ color: 'var(--color-text-secondary)' }}>Serving Clients Worldwide</span>
@@ -77,17 +54,7 @@ export const Hero = () => {
           </div>
 
           {/* Right Column: Interactive 3D Visual Experience */}
-          <div
-            className="hero-3d-visual float-3d"
-            style={{
-              position: 'relative',
-              width: '100%',
-              height: '480px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}
-          >
+          <div className="hero-3d-visual float-3d">
             <ExoApeCanvas3D interactive={true} />
           </div>
         </div>

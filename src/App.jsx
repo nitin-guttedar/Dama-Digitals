@@ -4,7 +4,6 @@ import { Hero } from './components/Hero';
 import { MarqueeRibbon } from './components/MarqueeRibbon';
 import { ServicesSection } from './components/ServicesSection';
 import { AboutSection } from './components/AboutSection';
-import { PortfolioSection } from './components/PortfolioSection';
 import { AffiliateExplorer } from './components/AffiliateExplorer';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -37,7 +36,6 @@ export function App() {
           onSelectService={setSelectedServiceId}
         />
         <AboutSection />
-        <PortfolioSection />
         <AffiliateExplorer />
         <MarqueeRibbon reverse speed="34s" />
         <ContactSection />

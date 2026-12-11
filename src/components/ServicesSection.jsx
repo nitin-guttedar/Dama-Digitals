@@ -304,7 +304,7 @@ export const ServicesSection = ({ activeServiceId: controlledServiceId, onSelect
               </div>
 
               <h4 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-2)' }}>Proven YouTube Growth Stories</h4>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-2)', marginBottom: 'var(--space-3)' }}>
+              <div className="youtube-stories-grid">
                 {activeService.youtubeImpact.caseNotes.map((note, i) => (
                   <div
                     key={i}

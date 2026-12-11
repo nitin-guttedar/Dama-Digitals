@@ -120,18 +120,30 @@ export const ExoApeCanvas3D = ({ className = '', interactive = true }) => {
       });
     }
 
+    let hasPointerMoved = false;
+
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = rect.width;
       height = rect.height;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.scale(dpr, dpr);
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!hasPointerMoved) {
+        stateRef.current.mouseX = width / 2;
+        stateRef.current.mouseY = height / 2;
+      }
     };
 
     resize();
     window.addEventListener('resize', resize);
+    const resizeObserver = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(() => resize())
+      : null;
+    if (resizeObserver && canvas.parentElement) {
+      resizeObserver.observe(canvas.parentElement);
+    }
 
     // 3D perspective projection math
     const project = (x, y, z, rotX, rotY, radiusScale, fov = 420) => {
@@ -188,10 +200,15 @@ export const ExoApeCanvas3D = ({ className = '', interactive = true }) => {
       state.rotX += (state.targetRotX - state.rotX) * 0.06;
       state.rotY += (state.targetRotY - state.rotY) * 0.06;
 
+      if (width <= 0 || height <= 0) {
+        animationFrameId = requestAnimationFrame(render);
+        return;
+      }
+
       ctx.clearRect(0, 0, width, height);
 
-      // Base radius scaled to canvas size
-      const radiusScale = Math.min(width, height) * 0.28;
+      // Base radius scaled to canvas size (proportionally bolder on compact mobile screens)
+      const radiusScale = Math.min(width, height) * (width < 480 ? 0.32 : 0.28);
 
       // 1. Draw Subtle Background Atmospheric Radial Glow
       const grad = ctx.createRadialGradient(
@@ -331,6 +348,7 @@ export const ExoApeCanvas3D = ({ className = '', interactive = true }) => {
     const handlePointerMove = (e) => {
       const state = stateRef.current;
       const rect = canvas.getBoundingClientRect();
+      hasPointerMoved = true;
       state.mouseX = e.clientX - rect.left;
       state.mouseY = e.clientY - rect.top;
 
@@ -355,6 +373,7 @@ export const ExoApeCanvas3D = ({ className = '', interactive = true }) => {
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', resize);
+      if (resizeObserver) resizeObserver.disconnect();
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerup', handlePointerUp);
       canvas.removeEventListener('pointerdown', handlePointerDown);
@@ -380,37 +399,11 @@ export const ExoApeCanvas3D = ({ className = '', interactive = true }) => {
           display: 'block',
           width: '100%',
           height: '100%',
+          touchAction: 'pan-y',
           cursor: interactive ? 'grab' : 'default'
         }}
       />
-      {interactive && (
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 14,
-            right: 18,
-            fontSize: '10px',
-            color: 'var(--color-text-muted)',
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            pointerEvents: 'none',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 6
-          }}
-        >
-          <span
-            style={{
-              width: 5,
-              height: 5,
-              borderRadius: '50%',
-              background: 'var(--color-text-secondary)',
-              display: 'inline-block'
-            }}
-          />
-          <span>Interactive 3D Mesh &bull; Drag to Rotate</span>
-        </div>
-      )}
+
     </div>
   );
 };

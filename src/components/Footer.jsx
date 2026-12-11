@@ -50,7 +50,6 @@ export const Footer = ({ onOpenPrivacy }) => {
             <ul className="footer-links-list">
               <li><a href="#services">All Services</a></li>
               <li><a href="#about">About &amp; Story</a></li>
-              <li><a href="#portfolio">Client Work</a></li>
               <li><a href="#affiliate">Affiliate Network</a></li>
               <li><a href="#contact">Get in Touch</a></li>
             </ul>
